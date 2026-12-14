@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/{{ entity }}">← К списку</a></p>
+<h2>{{ "Добавить" if not obj else "Изменить" }} — {{ meta.title }}</h2>
+
+{% if error %}<div class="error">Ошибка: {{ error }}</div>{% endif %}
+
+<form method="post"
+      action="/{{ entity }}/{% if obj %}{{ obj|attr(meta.pk) }}/edit{% else %}new{% endif %}">
+
+  {% for col in meta.form_cols %}
+    <p>
+      <label>{{ t.get(col, col) }}:
+      {% if col in fk_options %}
+        <select name="{{ col }}">
+          <option value="">—</option>
+          {% for opt_id, opt_label in fk_options[col] %}
+            <option value="{{ opt_id }}"
+              {% if obj and obj|attr(col) == opt_id %}selected{% endif %}>
+              {{ opt_label }}
+            </option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input name="{{ col }}"
+               value="{% if obj %}{{ obj|attr(col) or '' }}{% endif %}">
+      {% endif %}
+      </label>
+    </p>
+  {% endfor %}
+
+  <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

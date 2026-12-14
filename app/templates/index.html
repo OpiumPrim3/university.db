@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<ul>
+{% for key, meta in entities.items() %}
+  <li><a href="/{{ key }}">{{ meta.title }}</a></li>
+{% endfor %}
+</ul>
+{% endblock %}

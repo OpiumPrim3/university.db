@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/">← На главную</a> | <a href="/{{ entity }}/new">+ Добавить</a></p>
+<h2>{{ meta.title }}</h2>
+<table>
+  <tr>
+        {% for col in meta.list_cols %}<th>{{ t.get(col, col) }}</th>{% endfor %}
+    <th></th><th></th>
+  </tr>
+  {% for row in rows %}
+  <tr>
+    {% for col in meta.list_cols %}
+      <td>
+        {% if col in fk_labels.get(row, {}) %}
+          {{ fk_labels[row][col] }}
+        {% else %}
+                    {{ row|attr(col) if row|attr(col) is not none else '—' }}
+        {% endif %}
+      </td>
+    {% endfor %}
+    <td><a href="/{{ entity }}/{{ row|attr(meta.pk) }}/edit">Изменить</a></td>
+    <td>
+      <form method="post" action="/{{ entity }}/{{ row|attr(meta.pk) }}/delete"
+            onsubmit="return confirm('Удалить запись?')">
+        <button type="submit">Удалить</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
